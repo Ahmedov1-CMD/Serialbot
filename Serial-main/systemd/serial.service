@@ -1,0 +1,16 @@
+[Unit]
+Description=Serial bot
+After=syslog.target
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/Muhammad/Serial
+ExecStart=/root/Muhammad/Serial/venv/bin/python3.10 /root/Muhammad/Serial/main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
